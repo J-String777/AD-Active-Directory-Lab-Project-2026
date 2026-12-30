@@ -1,4 +1,4 @@
-[README (3).md](https://github.com/user-attachments/files/36997654/README.3.md)
+
 # Active Directory Home Lab (Apple M2 + UTM)
 
 I'm building a Windows Server domain controller from scratch on a MacBook and documenting every step, including the things that broke. I'm an IT student new to Active Directory, so this repo is a learning log as much as a finished project.
