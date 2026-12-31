@@ -32,4 +32,4 @@ Problems I hit while building the lab, what I checked, and what fixed them.
 ## Things that weren't problems
 
 - **`Tentative` address state:** `New-NetIPAddress` showed the new IP as `Tentative`. That's Windows checking for a duplicate address, and it cleared on its own.
-- **Old DNS suffix:** `mynetworksettings.com` stays listed from the DHCP lease until the server is promoted and gets `corp.local`.
+ - **Old DNS suffix:** `mynetworksettings.com` is still listed on the adapter after promotion, left over from the DHCP lease. The primary DNS suffix is now `corp.local`, so it's harmless.
