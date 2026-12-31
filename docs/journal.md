@@ -102,3 +102,8 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1
 - **Observation:** the old `mynetworksettings.com` connection suffix is still on the adapter from the earlier DHCP lease. It is harmless.
 - **Open item:** fix the VM clock before CLIENT01 joins the domain.
 - **Next step:** create OUs, users and groups in Active Directory Users and Computers.
+
+## Dec 31: Picking the lab back up
+
+- **Observation:** it's been a while since my last session on Oct 22. The VM clock was still an open item.
+- **Next step:** find out where DC01 gets its time, then fix it before CLIENT01 joins.
