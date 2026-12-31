@@ -84,3 +84,21 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1
 ![New-NetIPAddress output](../screenshots/14-new-netipaddress.png)
 ![ipconfig after](../screenshots/15-ipconfig-after.png)
 ![Ping to gateway](../screenshots/16-ping-gateway.png)
+
+## Oct 22: Time zone, AD DS role, and promotion
+
+- **Observation:** `Get-TimeZone` returned Pacific Standard Time (UTC-08:00). That explains the odd times on my Oct 16 screenshots.
+- **Change:** set the time zone to Eastern with `Set-TimeZone -Id "Eastern Standard Time"`.
+- **Observation:** after the change the minutes were right but the hour was wrong. `(Get-Date).ToUniversalTime()` showed 2:16 AM when real UTC was about 11:17 PM, so the underlying clock was about 3 hours fast, not just the time zone label.
+- **Interpretation:** Kerberos compares clocks in UTC, so this will break a domain join once CLIENT01 has the correct time. A single DC doesn't depend on it, so I deferred the fix and logged it as an open item.
+- **Change:** installed the AD DS role with `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`.
+- **Observation:** Success True, Restart Needed No, Exit Code Success. The Feature Result included Active Directory Domain Services and Group Policy.
+- **Observation:** I typed `GetWindowsFeature` without the hyphen and got `CommandNotFoundException`. PowerShell cmdlets are Verb-Noun with a hyphen. `Get-WindowsFeature AD-Domain-Services` then showed `[X]` Installed.
+- **Change:** promoted DC01 with `Install-ADDSForest -DomainName "corp.local" -DomainNetbiosName "CORP" -InstallDns`.
+- **Observation:** it asked for the DSRM (recovery) password twice, hidden as I typed, then asked me to confirm the server would become a domain controller and restart. I answered `y`.
+- **Observation:** it printed a warning about the default setting "Allow cryptography algorithms compatible with Windows NT 4.0." This is standard on Server 2022. It blocks weak, NT 4.0-era encryption and only affects very old clients.
+- **Observation:** the VM clock read 11:29 PM, but my real time was about 8:30 PM. That is the known clock issue above.
+- **Verified:** after the automatic reboot I logged in as `CORP\Administrator`. `ipconfig /all` shows Primary DNS Suffix `corp.local`, IPv4 `192.168.64.10`, DHCP Enabled: No, and DNS `::1` (the server pointing at itself).
+- **Observation:** the old `mynetworksettings.com` connection suffix is still on the adapter from the earlier DHCP lease. It is harmless.
+- **Open item:** fix the VM clock before CLIENT01 joins the domain.
+- **Next step:** create OUs, users and groups in Active Directory Users and Computers.
