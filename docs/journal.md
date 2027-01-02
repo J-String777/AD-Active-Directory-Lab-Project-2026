@@ -107,3 +107,19 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 127.0.0.1
 
 - **Observation:** it's been a while since my last session on Oct 22. The VM clock was still an open item.
 - **Next step:** find out where DC01 gets its time, then fix it before CLIENT01 joins.
+
+## Jan 1: Clock check and time sync
+
+Came back to the clock since it was a problem last time. It actually showed the right time, but DC01 was still getting it from the CMOS clock and not a time server, so I pointed it at time.windows.com.
+
+![Clock check](../screenshots/17-clock-check.png)
+![Time source set](../screenshots/18-ntp-source.png)
+
+The first resync didn't work and said no time data was available. I checked DNS and then if the time server was replying, and both were fine. Ran resync again and it worked. I think I tried it too soon the first time, but I'm not totally sure.
+
+![Time server test](../screenshots/19-time-server-test.png)
+![Resync success](../screenshots/20-resync-success.png)
+
+I also had a few typos along the way, like typing /sample instead of /samples.
+
+Next up is making OUs, users and groups.
